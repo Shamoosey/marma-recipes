@@ -12,7 +12,8 @@ export function useRecipeData() {
     createRecipeComment,
     deleteRecipeComment,
   } = useRecipes();
-  const { data: recipeTypes = [] } = useRecipeTypes();
+  const { recipeTypes: recipeTypesQuery } = useRecipeTypes();
+  const recipeTypes = recipeTypesQuery.data ?? [];
 
   return {
     recipes,
