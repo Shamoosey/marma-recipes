@@ -1,38 +1,135 @@
-import * as recipeRepo from "@/apis/recipeRepo";
+import type { BaseResponse } from "@/types/BaseResponse";
 import type { CreateUpdateRecipe } from "@/types/CreateUpdateRecipe";
+import type { Recipe } from "@/types/Recipe";
+
+const BASE_URL = `${import.meta.env.VITE_API_BASE_URL}/api/v1`;
 
 export async function fetchRecipes() {
-  return await recipeRepo.getRecipes();
+  const recipeResponse: Response = await fetch(`${BASE_URL}/recipes`);
+
+  if (!recipeResponse.ok) {
+    throw new Error("Failed to fetch recipes");
+  }
+
+  const json: BaseResponse<Recipe[]> = await recipeResponse.json();
+  return json.data;
 }
 
-export async function fetchRecipeById(recipeId: string) {
-  return await recipeRepo.getRecipeById(recipeId);
+export async function fetchRecipeById(recipeId: string): Promise<Recipe> {
+  const recipeResponse: Response = await fetch(`${BASE_URL}/recipes/${recipeId}`);
+
+  if (!recipeResponse.ok) {
+    throw new Error(`Failed to fetch recipe with id ${recipeId}`);
+  }
+
+  const json: BaseResponse<Recipe> = await recipeResponse.json();
+  return json.data;
 }
 
 export async function fetchUserSavedRecipes(sessionToken: string) {
-  return await recipeRepo.getUserSavedRecipes(sessionToken);
+  const recipeResponse: Response = await fetch(`${BASE_URL}/user-saved-recipes`, {
+    headers: {
+      Authorization: `Bearer ${sessionToken}`,
+    },
+  });
+
+  if (!recipeResponse.ok) {
+    throw new Error("Failed to fetch recipes");
+  }
+
+  const json: BaseResponse<string[]> = await recipeResponse.json();
+  return json.data;
 }
 
 export async function createNewRecipe(recipe: CreateUpdateRecipe, sessionToken: string, imagePreview?: string | null) {
-  return await recipeRepo.createRecipe(recipe, sessionToken, imagePreview);
+  const createResponse: Response = await fetch(`${BASE_URL}/recipes`, {
+    method: "POST",
+    body: JSON.stringify({ ...recipe, imageBase64: imagePreview }),
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${sessionToken}`,
+    },
+  });
+
+  if (!createResponse.ok) {
+    throw new Error(`Failed to create recipe`);
+  }
+
+  const json: BaseResponse<Recipe> = await createResponse.json();
+  return json.data;
 }
 
 export async function updateRecipe(recipe: CreateUpdateRecipe, sessionToken: string, imagePreview?: string | null) {
-  return await recipeRepo.updateRecipe(recipe, sessionToken, imagePreview);
+  const updateResponse: Response = await fetch(`${BASE_URL}/recipes/${recipe.id}`, {
+    method: "PUT",
+    body: JSON.stringify({ ...recipe, imageBase64: imagePreview }),
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${sessionToken}`,
+    },
+  });
+
+  if (!updateResponse.ok) {
+    throw new Error(`Failed to update recipe`);
+  }
+
+  const json: BaseResponse<Recipe> = await updateResponse.json();
+  return json.data;
 }
 
-export async function deleteRecipe(recipeId: string, sessionToken: string) {
-  return await recipeRepo.deleteRecipe(recipeId, sessionToken);
+export async function deleteRecipe(recipeId: string, sessionToken: string): Promise<void> {
+  const recipeResponse: Response = await fetch(`${BASE_URL}/recipes/${recipeId}`, {
+    method: "DELETE",
+    headers: {
+      Authorization: `Bearer ${sessionToken}`,
+    },
+  });
+
+  if (!recipeResponse.ok) {
+    throw new Error(`Failed to delete recipe with id ${recipeId}`);
+  }
 }
 
-export async function toggleSavedRecipe(recipeId: string, sessionToken: string) {
-  return await recipeRepo.toggleUserSavedRecipe(recipeId, sessionToken);
+export async function toggleSavedRecipe(recipeId: string, sessionToken: string): Promise<void> {
+  const recipeResponse: Response = await fetch(`${BASE_URL}/user-saved-recipes/${recipeId}`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${sessionToken}`,
+    },
+  });
+
+  if (!recipeResponse.ok) {
+    throw new Error(`Failed to save recipe with id ${recipeId}`);
+  }
 }
 
 export async function createRecipeComment(recipeId: string, sessionToken: string, text: string) {
-  return await recipeRepo.createRecipeComment(recipeId, sessionToken, text);
+  const createResponse: Response = await fetch(`${BASE_URL}/recipe-comment`, {
+    method: "POST",
+    body: JSON.stringify({ recipeId, text }),
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${sessionToken}`,
+    },
+  });
+
+  if (!createResponse.ok) {
+    throw new Error(`Failed to create recipe comment`);
+  }
+
+  const json: BaseResponse<Recipe> = await createResponse.json();
+  return json.data;
 }
 
-export async function deleteRecipeComment(commentId: string, sessionToken: string) {
-  return await recipeRepo.deleteRecipeComment(commentId, sessionToken);
+export async function deleteRecipeComment(commentId: string, sessionToken: string): Promise<void> {
+  const recipeResponse: Response = await fetch(`${BASE_URL}/recipe-comment/${commentId}`, {
+    method: "DELETE",
+    headers: {
+      Authorization: `Bearer ${sessionToken}`,
+    },
+  });
+
+  if (!recipeResponse.ok) {
+    throw new Error(`Failed to delete recipe comment with id ${commentId}`);
+  }
 }

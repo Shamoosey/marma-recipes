@@ -27,7 +27,7 @@ export function RecipeStepsForm({ setSteps, steps, error }: RecipeStepsFormProps
 
   const onEditStep = (index: number) => {
     const data = [...steps];
-    const edited = data.splice(index, 1)[0];
+    const edited = data.splice(index, 0)[0];
     setNewStep(edited);
     setSteps(data);
   };

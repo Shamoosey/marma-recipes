@@ -8,7 +8,7 @@ import { CreateRecipe } from "@/pages/Recipe/CreateRecipe";
 import { UpdateRecipe } from "@/pages/Recipe/UpdateRecipe";
 import { ViewRecipe } from "@/pages/Recipe/ViewRecipe";
 import { SavedRecipes } from "@/pages/Recipe/SavedRecipes";
-import { AdminPannel } from "@/pages/AdminPannel";
+import { Admin } from "@/pages/Admin";
 import { AdminRoute, ProtectedRoute } from "@/components/util/RouteHelpers";
 
 function App() {
@@ -21,7 +21,7 @@ function App() {
             path="admin"
             element={
               <AdminRoute>
-                <AdminPannel />
+                <Admin />
               </AdminRoute>
             }
           />
