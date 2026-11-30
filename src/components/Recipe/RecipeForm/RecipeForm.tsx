@@ -29,7 +29,8 @@ export function RecipeForm({ formMode, recipeId }: RecipeFormProps) {
     setRecipeData,
     onSubmitForm,
   } = useRecipeForm();
-  const { data: recipeTypes = [] } = useRecipeTypes();
+  const { recipeTypes: recipeTypesQuery } = useRecipeTypes();
+  const recipeTypes = recipeTypesQuery.data ?? [];
   const navigate = useNavigate();
 
   useEffect(() => {
