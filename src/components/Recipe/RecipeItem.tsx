@@ -36,7 +36,10 @@ export function RecipeItem({
   const { user, isSignedIn } = useUser();
 
   function getRecipeTitle() {
-    const text = `${recipe.name} - ${recipeTypes.find((x) => x.id == recipe.recipeTypeId)?.name ?? ""}`;
+    const recipeType =
+      recipeTypes.find((x) => x.id == recipe.recipeTypeId && recipe.recipeTypeId != undefined)?.name ?? "";
+
+    const text = `${recipe.name} ${recipeType != "" ? " - " + recipeType : ""}`;
     if (!standalone) {
       return (
         <Link to={`/recipes/${recipe.id}`} className="hover:underline cursor:pointer">
