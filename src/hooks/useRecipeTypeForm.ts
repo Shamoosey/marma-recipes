@@ -3,7 +3,7 @@ import { useState, type FormEvent } from "react";
 import { useRecipeTypes } from "./useRecipeTypes";
 import type { CreateUpdateRecipeType } from "@/types/CreateUpdateRecipeType";
 
-const emptyForm: CreateUpdateRecipeType = { id: undefined, name: "", description: "" };
+const emptyForm: CreateUpdateRecipeType = { id: undefined, name: "" };
 
 export function useRecipeTypeForm() {
   const { recipeTypes, saveMutation, deleteMutation } = useRecipeTypes();
@@ -14,7 +14,7 @@ export function useRecipeTypeForm() {
     deleteMutation.reset();
   }
 
-  function handleChange(field: "name" | "description", value: string) {
+  function handleChange(field: "name", value: string) {
     setForm((current) => ({ ...current, [field]: value }));
   }
 
