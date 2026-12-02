@@ -49,7 +49,6 @@ export function RecipeTypeForm() {
           <li key={recipeType.id} className="flex flex-col gap-1 py-2 sm:flex-row sm:justify-between sm:gap-3">
             <div className="min-w-0 flex-1">
               <p className="font-medium break-words">{recipeType.name}</p>
-              <p className="text-sm text-gray-500 break-words">{recipeType.description}</p>
             </div>
 
             <div className="flex shrink-0 justify-end gap-3 sm:items-start">
