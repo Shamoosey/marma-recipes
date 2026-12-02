@@ -36,7 +36,10 @@ export function RecipeItem({
   const { user, isSignedIn } = useUser();
 
   function getRecipeTitle() {
-    const text = `${recipe.name} - ${recipeTypes.find((x) => x.id == recipe.recipeTypeId)?.name ?? ""}`;
+    const recipeType =
+      recipeTypes.find((x) => x.id == recipe.recipeTypeId && recipe.recipeTypeId != undefined)?.name ?? "";
+
+    const text = `${recipe.name} ${recipeType != "" ? " - " + recipeType : ""}`;
     if (!standalone) {
       return (
         <Link to={`/recipes/${recipe.id}`} className="hover:underline cursor:pointer">
@@ -126,7 +129,12 @@ export function RecipeItem({
           </div>
           {recipe.imageUrl && (
             <div className="w-full md:w-64 flex-shrink-0 print:hidden">
-              <img src={recipe.imageUrl} alt={recipe.name} className="w-full h-64 object-cover rounded" />
+              <img
+                src={recipe.imageUrl}
+                alt={recipe.name}
+                loading="lazy"
+                className="w-full h-64 object-cover rounded"
+              />
             </div>
           )}
         </div>

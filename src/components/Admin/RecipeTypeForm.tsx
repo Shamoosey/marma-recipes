@@ -29,13 +29,6 @@ export function RecipeTypeForm() {
           onChange={(e) => handleChange("name", e.target.value)}
           required
         />
-        <Textarea
-          className="w-full rounded border p-2 text-base"
-          placeholder="Description"
-          aria-label="Description"
-          value={form.description}
-          onChange={(e) => handleChange("description", e.target.value)}
-        />
         <div className="flex flex-col gap-2 sm:flex-row">
           <Button variant="blue" className="w-full sm:w-auto" disabled={isBusy}>
             {isEditing ? "Update" : "Create"}

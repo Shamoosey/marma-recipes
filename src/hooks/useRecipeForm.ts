@@ -5,6 +5,7 @@ import { uploadImage } from "@/services/uploadService";
 import { toast } from "react-toastify";
 import { useAuth } from "@clerk/clerk-react";
 import type { CreateUpdateRecipe } from "@/types/CreateUpdateRecipe";
+import { useQueryClient } from "@tanstack/react-query";
 
 const DEFAULT_RECIPE = {
   name: "",
@@ -23,6 +24,7 @@ const DEFAULT_RECIPE = {
 
 export function useRecipeForm() {
   const { getToken } = useAuth();
+  const queryClient = useQueryClient();
   const [recipeData, setRecipeData] = useState<CreateUpdateRecipe>(DEFAULT_RECIPE);
   const [errors, setErrors] = useState<Map<string, string>>(new Map());
   const [steps, setSteps] = useState<string[]>([]);
@@ -141,6 +143,10 @@ export function useRecipeForm() {
         return null;
       } finally {
         setFormLoading(false);
+      }
+      await queryClient.invalidateQueries({ queryKey: ["recipes"] });
+      if (formMode === "edit" && recipe.id) {
+        await queryClient.invalidateQueries({ queryKey: ["recipe", recipe.id] });
       }
       const toastMessage = `Successfully ${formMode == "create" ? "created new" : "updated"}  recipe ${recipe.name}!`;
       toast(toastMessage, {
