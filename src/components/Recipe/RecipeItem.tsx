@@ -129,7 +129,12 @@ export function RecipeItem({
           </div>
           {recipe.imageUrl && (
             <div className="w-full md:w-64 flex-shrink-0 print:hidden">
-              <img src={recipe.imageUrl} alt={recipe.name} className="w-full h-64 object-cover rounded" />
+              <img
+                src={recipe.imageUrl}
+                alt={recipe.name}
+                loading="lazy"
+                className="w-full h-64 object-cover rounded"
+              />
             </div>
           )}
         </div>
