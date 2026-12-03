@@ -10,6 +10,7 @@ import { ViewRecipe } from "@/pages/Recipe/ViewRecipe";
 import { SavedRecipes } from "@/pages/Recipe/SavedRecipes";
 import { Admin } from "@/pages/Admin";
 import { AdminRoute, ProtectedRoute } from "@/components/util/RouteHelpers";
+import { Analytics } from "@vercel/analytics/react";
 
 function App() {
   return (
@@ -59,6 +60,7 @@ function App() {
         </Route>
       </Routes>
       <ToastContainer />
+      <Analytics />
     </BrowserRouter>
   );
 }
