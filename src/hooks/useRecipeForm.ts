@@ -11,6 +11,7 @@ const DEFAULT_RECIPE = {
   name: "",
   description: "",
   recipeTypeId: "",
+  referenceUrl: undefined,
   cookTime: undefined,
   prepTime: undefined,
   servings: undefined,

@@ -24,5 +24,7 @@ export interface Recipe {
   imageUrl?: string;
   imageKey?: string;
 
+  referenceUrl?: string;
+
   comments: RecipeComment[];
 }

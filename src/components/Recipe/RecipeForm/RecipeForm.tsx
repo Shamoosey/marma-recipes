@@ -101,6 +101,19 @@ export function RecipeForm({ formMode, recipeId }: RecipeFormProps) {
               )}
             </div>
             <div className="flex flex-col">
+              <span>Reference Recipe</span>
+              <Input
+                placeholder="Reference URL"
+                name="referenceUrl"
+                type="url"
+                value={recipeData.referenceUrl}
+                onChange={(e) => handleFormChange("referenceUrl", e.target.value)}
+              />
+              {errors.has("referenceUrl") && (
+                <span className="text-red-500 font-semibold text-sm">{errors.get("referenceUrl")}</span>
+              )}
+            </div>
+            <div className="flex flex-col">
               <span>Recipe Image</span>
               <Input
                 type="file"
