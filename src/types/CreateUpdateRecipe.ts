@@ -7,6 +7,8 @@ export interface CreateUpdateRecipe {
   ingredients: string[];
   steps: string[];
 
+  referenceUrl?: string;
+
   servings?: number;
   prepTime?: number; // mins
   cookTime?: number; // mins

@@ -42,7 +42,7 @@ export function RecipeItem({
     const text = `${recipe.name} ${recipeType != "" ? " - " + recipeType : ""}`;
     if (!standalone) {
       return (
-        <Link to={`/recipes/${recipe.id}`} className="hover:underline cursor:pointer">
+        <Link to={`/recipes/${recipe.id}`} className="hover:underline hover:text-blue-800 cursor:pointer">
           {text}
         </Link>
       );
@@ -103,19 +103,33 @@ export function RecipeItem({
         </div>
         <div className="flex gap-4 flex-col md:flex-row">
           <div className="flex-1 min-w-0 flex flex-col gap-2">
-            <span className="text-sm">{formatDate(recipe.createdAt.toString(), "medium")}</span>
-            <div className="flex items-center gap-2 text-sm mt-1">
-              <img
-                src={
-                  recipe.user.imageUrl ||
-                  `https://ui-avatars.com/api/?name=${encodeURIComponent(recipe.user.username)}&background=random`
-                }
-                alt={`${recipe.user.username}'s profile`}
-                className="w-8 h-8 rounded-full object-cover"
-              />
+            <div className="flex items-center gap-1 text-sm mt-1">
               <Link to={`/recipes/user-recipes/${recipe.userId}`}>
-                <span className="text-base font-medium underline text-blue-950">{recipe.user.username}</span>
+                <div className="flex items-center gap-1">
+                  <img
+                    src={
+                      recipe.user.imageUrl ||
+                      `https://ui-avatars.com/api/?name=${encodeURIComponent(recipe.user.username)}&background=random`
+                    }
+                    alt={`${recipe.user.username}'s profile`}
+                    className="w-6 h-6 rounded-full object-cover"
+                  />
+                  <span className="text-sm font-medium hover:underline hover:text-blue-800">
+                    {recipe.user.username}
+                  </span>
+                </div>
               </Link>
+              <span className="text-sm">- {formatDate(recipe.createdAt.toString(), "medium")}</span>
+              {recipe.referenceUrl ? (
+                <div className="flex gap-1">
+                  &#45;
+                  <Link to={recipe.referenceUrl}>
+                    <span className="text-sm hover:underline text-blue-800">(Recipe Source)</span>
+                  </Link>
+                </div>
+              ) : (
+                <></>
+              )}
             </div>
             <div className="flex flex-col print:flex-row print:flex print:gap-4">
               {recipe.prepTime ? <span>Preptime: {recipe.prepTime} mins</span> : <></>}
