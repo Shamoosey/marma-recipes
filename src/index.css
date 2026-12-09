@@ -1,9 +1,14 @@
 @import "tailwindcss";
 
+@theme {
+  --color-seafoam: #06a197;
+  --color-indigo: #1c192c;
+  --color-grenadine: #d96a4a;
+}
+
 body {
   margin: 0;
   padding: 0;
-  min-width: 500px;
 }
 
 html {

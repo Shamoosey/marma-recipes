@@ -101,11 +101,11 @@ export function RecipeItem({
             </Button>
           </div>
         </div>
-        <div className="flex gap-4 flex-col md:flex-row">
-          <div className="flex-1 min-w-0 flex flex-col gap-2">
-            <div className="flex items-center gap-1 text-sm mt-1">
+        <div className="flex gap-2 flex-col md:flex-row">
+          <div className="flex-1 min-w-0 flex flex-col gap-1">
+            <div className="flex gap-1 text-xs flex-col md:flex-row md:items-center print:hidden">
               <Link to={`/recipes/user-recipes/${recipe.userId}`}>
-                <div className="flex items-center gap-1">
+                <div className="flex items-center gap-1 text-sm">
                   <img
                     src={
                       recipe.user.imageUrl ||
@@ -114,17 +114,15 @@ export function RecipeItem({
                     alt={`${recipe.user.username}'s profile`}
                     className="w-6 h-6 rounded-full object-cover"
                   />
-                  <span className="text-sm font-medium hover:underline hover:text-blue-800">
-                    {recipe.user.username}
-                  </span>
+                  <span className="font-medium hover:underline hover:text-blue-800">{recipe.user.username}</span>
                 </div>
               </Link>
-              <span className="text-sm">- {formatDate(recipe.createdAt.toString(), "medium")}</span>
+              <div className="hidden md:block">&#45;</div>
+              <span>{formatDate(recipe.createdAt.toString(), "medium")}</span>
               {recipe.referenceUrl ? (
                 <div className="flex gap-1">
-                  &#45;
                   <Link to={recipe.referenceUrl}>
-                    <span className="text-sm hover:underline text-blue-800">(Recipe Source)</span>
+                    <span className="hover:underline text-blue-800">(Recipe Source)</span>
                   </Link>
                 </div>
               ) : (
@@ -137,12 +135,12 @@ export function RecipeItem({
               {recipe.ovenTemp ? <span>Oven Preheat: {recipe.ovenTemp}&deg;F</span> : <></>}
               {recipe.servings ? <span>Servings: {recipe.servings}</span> : <></>}
             </div>
-            <div className="mb-4 print:my-1 break-words">
+            <div className="mb-4 print:my-1 wrap-break-word">
               <ParagraphLink>{recipe.description}</ParagraphLink>
             </div>
           </div>
           {recipe.imageUrl && (
-            <div className="w-full md:w-64 flex-shrink-0 print:hidden">
+            <div className="w-full md:w-64 shrink-0 print:hidden">
               <img
                 src={recipe.imageUrl}
                 alt={recipe.name}
@@ -153,7 +151,7 @@ export function RecipeItem({
           )}
         </div>
 
-        <div className="flex gap-4 flex-col">
+        <div className="flex gap-4 flex-col justify-between">
           <RecipeItemCard data={recipe.ingredients} title="Ingredients" defaultExpand={standalone} />
           <RecipeItemCard data={recipe.steps} title="Steps" ordered={true} defaultExpand={standalone} />
         </div>
