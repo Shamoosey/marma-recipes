@@ -1,15 +1,14 @@
 import { Link } from "react-router";
-import { SignedIn, SignedOut, SignInButton, useAuth, UserButton, useUser } from "@clerk/clerk-react";
+import { SignedIn, SignedOut, SignInButton, useUser, UserButton } from "@clerk/clerk-react";
 import { Button } from "@/components/ui/Button";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
 
 export function Navbar() {
-  const { isSignedIn } = useAuth();
-  const user = useUser();
+  const { isSignedIn, user } = useUser();
   const [isOpen, setIsOpen] = useState(false);
 
-  const toggleMenu = () => setIsOpen(!isOpen);
+  const toggleMenu = () => setIsOpen((open) => !open);
   const closeMenu = () => setIsOpen(false);
 
   return (
@@ -25,23 +24,24 @@ export function Navbar() {
           {isOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
 
+        {/* Desktop menu */}
         <div className="hidden md:flex flex-row gap-4 justify-around items-center">
           <Link to="/recipes">
             <Button variant="text">All Recipes</Button>
           </Link>
-          {isSignedIn ? (
+          {isSignedIn && (
             <>
               <Link to="/recipes/saved-recipes">
                 <Button variant="text">Saved Recipes</Button>
               </Link>
-              <Link to={`/recipes/user-recipes/${user.user?.id}`}>
+              <Link to={`/recipes/user-recipes/${user?.id}`}>
                 <Button variant="text">My Recipes</Button>
               </Link>
               <Link to="/recipes/create">
                 <Button variant="text">Create Recipe</Button>
               </Link>
             </>
-          ) : null}
+          )}
           <SignedIn>
             <UserButton />
           </SignedIn>
@@ -52,8 +52,10 @@ export function Navbar() {
           </SignedOut>
         </div>
 
+        {/* Mobile backdrop */}
         {isOpen && <div className="fixed inset-0 z-40 md:hidden" onClick={closeMenu} />}
 
+        {/* Mobile drawer */}
         <div
           className={`fixed top-0 right-0 h-full w-64 bg-white shadow-lg md:hidden z-50 transform transition-transform duration-300 ease-in-out ${
             isOpen ? "translate-x-0" : "translate-x-full"
@@ -62,27 +64,35 @@ export function Navbar() {
             <button onClick={closeMenu} className="self-end p-2 mb-4" aria-label="Close menu">
               <X size={24} />
             </button>
-            {isSignedIn ? (
+
+            <Link to="/recipes" onClick={closeMenu}>
+              <Button className="w-full">All Recipes</Button>
+            </Link>
+
+            {isSignedIn && (
               <>
-                <Link to="/recipes" onClick={closeMenu}>
-                  <Button className="w-full">All Recipes</Button>
-                </Link>
                 <Link to="/recipes/saved-recipes" onClick={closeMenu}>
                   <Button className="w-full">Saved Recipes</Button>
                 </Link>
-                <Link to={`/recipes/user-recipes/${user.user?.id}`} onClick={closeMenu}>
+                <Link to={`/recipes/user-recipes/${user?.id}`} onClick={closeMenu}>
                   <Button className="w-full">My Recipes</Button>
                 </Link>
                 <Link to="/recipes/create" onClick={closeMenu}>
                   <Button className="w-full">Create Recipe</Button>
                 </Link>
-                <div className="pt-2 border-t flex justify-center">
-                  <SignedIn>
-                    <UserButton />
-                  </SignedIn>
-                </div>
               </>
-            ) : null}
+            )}
+
+            <div className="pt-2 border-t flex justify-center">
+              <SignedIn>
+                <UserButton />
+              </SignedIn>
+              <SignedOut>
+                <SignInButton>
+                  <Button className="w-full">Sign In</Button>
+                </SignInButton>
+              </SignedOut>
+            </div>
           </div>
         </div>
       </nav>
