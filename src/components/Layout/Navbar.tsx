@@ -61,26 +61,32 @@ export function Navbar() {
         </div>
 
         {/* Mobile menu */}
-        {isOpen && (
-          <div className="flex flex-col gap-2 py-2 md:hidden">
-            <Link to="/recipes" onClick={closeMenu}>
-              <Button className="w-full">All Recipes</Button>
-            </Link>
-            {isSignedIn && (
-              <>
-                <Link to="/recipes/saved-recipes" onClick={closeMenu}>
-                  <Button className="w-full">Saved Recipes</Button>
-                </Link>
-                <Link to={`/recipes/user-recipes/${user?.id}`} onClick={closeMenu}>
-                  <Button className="w-full">My Recipes</Button>
-                </Link>
-                <Link to="/recipes/create" onClick={closeMenu}>
-                  <Button className="w-full">Create Recipe</Button>
-                </Link>
-              </>
-            )}
+        <div
+          className={`grid transition-[grid-template-rows,visibility] duration-300 ease-in-out md:hidden ${
+            isOpen ? "visible grid-rows-[1fr]" : "invisible grid-rows-[0fr]"
+          }`}
+        >
+          <div className="overflow-hidden">
+            <div className="flex flex-col gap-2 py-2">
+              <Link to="/recipes" onClick={closeMenu}>
+                <Button className="w-full">All Recipes</Button>
+              </Link>
+              {isSignedIn && (
+                <>
+                  <Link to="/recipes/saved-recipes" onClick={closeMenu}>
+                    <Button className="w-full">Saved Recipes</Button>
+                  </Link>
+                  <Link to={`/recipes/user-recipes/${user?.id}`} onClick={closeMenu}>
+                    <Button className="w-full">My Recipes</Button>
+                  </Link>
+                  <Link to="/recipes/create" onClick={closeMenu}>
+                    <Button className="w-full">Create Recipe</Button>
+                  </Link>
+                </>
+              )}
+            </div>
           </div>
-        )}
+        </div>
       </nav>
     </header>
   );
