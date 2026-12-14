@@ -10,8 +10,6 @@ export async function validateRecipe(recipe: CreateUpdateRecipe, ingredients: st
     validationErrors.set("cookTime", "Cooktime must be greater than 0");
   if (recipe.prepTime != undefined && recipe.prepTime <= 0)
     validationErrors.set("prepTime", "Preptime must be greater than 0");
-  if (recipe.servings != undefined && recipe.servings <= 0)
-    validationErrors.set("servings", "Servings must be greater than 0");
   if (recipe.ovenTemp != undefined && recipe.ovenTemp <= 0)
     validationErrors.set("ovenTemp", "Oven Temp must be greater than 0");
 

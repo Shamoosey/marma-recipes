@@ -10,7 +10,7 @@ export interface Recipe {
   ingredients: string[];
   steps: string[];
 
-  servings?: number;
+  servings?: string;
   prepTime?: number; // mins
   cookTime?: number; // mins
   ovenTemp?: number;

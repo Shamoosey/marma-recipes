@@ -8,7 +8,11 @@ interface RecipeStepsFormProps {
   error?: string;
 }
 
-export function RecipeStepsForm({ setSteps, steps, error }: RecipeStepsFormProps) {
+export function RecipeStepsForm({
+  setSteps,
+  steps,
+  error,
+}: RecipeStepsFormProps) {
   const [newStep, setNewStep] = useState<string>("");
 
   const onAddStep = () => {
@@ -16,7 +20,7 @@ export function RecipeStepsForm({ setSteps, steps, error }: RecipeStepsFormProps
     if (trimmed != "") {
       const newItems = trimmed
         .split("\n")
-        .map((item) => item.trim())
+        .map((item) => item?.trim())
         .map((item) => item.replace(/^[*•▢◻▪▫■□●○◦⦿⦾]+\s*/, ""))
         .filter((item) => item !== "");
 
@@ -27,7 +31,7 @@ export function RecipeStepsForm({ setSteps, steps, error }: RecipeStepsFormProps
 
   const onEditStep = (index: number) => {
     const data = [...steps];
-    const edited = data.splice(index, 0)[0];
+    const [edited] = data.splice(index, 1);
     setNewStep(edited);
     setSteps(data);
   };
@@ -36,6 +40,12 @@ export function RecipeStepsForm({ setSteps, steps, error }: RecipeStepsFormProps
     const data = [...steps];
     data.splice(index, 1);
     setSteps(data);
+  };
+
+  const onCopyStep = (index: number) => {
+    console.log(index);
+    const data = [...steps];
+    navigator.clipboard.writeText(data[index]);
   };
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -65,16 +75,22 @@ export function RecipeStepsForm({ setSteps, steps, error }: RecipeStepsFormProps
           type="button"
           variant="gray"
           disabled={buttonDisabled}
-          onClick={() => onAddStep()}>
+          onClick={() => onAddStep()}
+        >
           Add Steps
         </Button>
-        {error && <span className="text-red-500 font-semibold text-sm mt-1">{error}</span>}
+        {error && (
+          <span className="text-red-500 font-semibold text-sm mt-1">
+            {error}
+          </span>
+        )}
       </div>
       <RemovableFormList
         data={steps}
         numbered={true}
         onTrashClick={onRemoveStep}
         onEditClick={onEditStep}
+        onCopyClick={onCopyStep}
         onReorder={setSteps}
       />
     </section>

@@ -8,7 +8,11 @@ interface IngredientsFormProps {
   error?: string;
 }
 
-export function IngredientsForm({ ingredients, setIngredients, error }: IngredientsFormProps) {
+export function IngredientsForm({
+  ingredients,
+  setIngredients,
+  error,
+}: IngredientsFormProps) {
   const [newIngredient, setNewIngredient] = useState<string>("");
 
   const onAddIngredient = () => {
@@ -27,9 +31,14 @@ export function IngredientsForm({ ingredients, setIngredients, error }: Ingredie
 
   const onEditIngredient = (index: number) => {
     const data = [...ingredients];
-    const edited = data.splice(index, 1)[0];
+    const [edited] = data.splice(index, 1);
     setNewIngredient(edited);
     setIngredients(data);
+  };
+
+  const onCopyIngredient = (index: number) => {
+    const data = [...ingredients];
+    navigator.clipboard.writeText(data[index]);
   };
 
   const onRemoveIngredient = (index: number) => {
@@ -66,15 +75,21 @@ export function IngredientsForm({ ingredients, setIngredients, error }: Ingredie
           type="button"
           variant="gray"
           disabled={buttonDisabled}
-          onClick={() => onAddIngredient()}>
+          onClick={() => onAddIngredient()}
+        >
           Add Ingredients
         </Button>
-        {error && <span className="text-red-500 font-semibold text-sm mt-1">{error}</span>}
+        {error && (
+          <span className="text-red-500 font-semibold text-sm mt-1">
+            {error}
+          </span>
+        )}
       </div>
       <RemovableFormList
         data={ingredients}
         onTrashClick={onRemoveIngredient}
         onEditClick={onEditIngredient}
+        onCopyClick={onCopyIngredient}
         onReorder={setIngredients}
       />
     </section>
