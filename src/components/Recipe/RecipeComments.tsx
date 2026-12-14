@@ -63,7 +63,7 @@ export function RecipeComments({ recipeId, comments, onRecipeComment, onDeleteCo
       )}
       {isSignedIn ? (
         <>
-          <div className="flex gap-2 pt-2">
+          <div className="flex gap-2 pt-2 flex-col md:flex-row">
             <Input
               placeholder="Leave a comment"
               className="flex-grow"
