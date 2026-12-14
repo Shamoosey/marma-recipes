@@ -1,9 +1,13 @@
+import { useCallback, useState } from "react";
 import type { Recipe } from "@/types/Recipe";
 import type { RecipeType } from "@/types/RecipeType";
 import { RecipeItem } from "./RecipeItem";
-import { LoadingSpinner } from "@/components/ui";
+import { Button, LoadingSpinner } from "@/components/ui";
 import { NoRecipesFound } from "./NoRecipesFound";
 import { RecipeListFilter } from "./RecipeListFilters";
+import { CircleChevronLeft, CircleChevronRight } from "lucide-react";
+
+const PAGE_SIZE = 10;
 
 interface RecipeListProps {
   recipes: Recipe[];
@@ -34,13 +38,34 @@ export function RecipeList({
   setSearchTerm,
   setRecipeType,
 }: RecipeListProps) {
+  const [page, setPage] = useState(1);
+  const totalPages = Math.max(1, Math.ceil(recipes.length / PAGE_SIZE));
+  const currentPage = Math.min(page, totalPages);
+  const pageRecipes = recipes.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
+
+  const handleSearchTerm = useCallback(
+    (val: string) => {
+      setPage(1);
+      setSearchTerm(val);
+    },
+    [setSearchTerm],
+  );
+
+  const handleRecipeType = useCallback(
+    (val: string) => {
+      setPage(1);
+      setRecipeType(val);
+    },
+    [setRecipeType],
+  );
+
   return (
     <section className="recipe-list">
       <RecipeListFilter
         recipes={recipes}
         recipeTypes={recipeTypes}
-        setRecipeType={setRecipeType}
-        setSearchTerm={setSearchTerm}
+        setRecipeType={handleRecipeType}
+        setSearchTerm={handleSearchTerm}
       />
       {loadingRecipes && (
         <div className="flex justify-around mt-16">
@@ -57,7 +82,7 @@ export function RecipeList({
       {!loadingRecipes &&
         !recipesError &&
         recipes.length > 0 &&
-        recipes.map((x) => (
+        pageRecipes.map((x) => (
           <div className="mt-2" key={x.id}>
             <RecipeItem
               key={x.id}
@@ -71,6 +96,31 @@ export function RecipeList({
             />
           </div>
         ))}
+
+      {!loadingRecipes && !recipesError && totalPages > 1 && (
+        <nav className="flex justify-center items-center gap-4 my-4" aria-label="Pagination">
+          <Button
+            variant="text"
+            className="disabled:opacity-40"
+            disabled={currentPage === 1}
+            onClick={() => setPage(currentPage - 1)}
+          >
+            <CircleChevronLeft />
+          </Button>
+          <span>
+            Page {currentPage} of {totalPages}
+          </span>
+          <Button
+            variant="text"
+            type="button"
+            className="disabled:opacity-40"
+            disabled={currentPage === totalPages}
+            onClick={() => setPage(currentPage + 1)}
+          >
+            <CircleChevronRight />
+          </Button>
+        </nav>
+      )}
     </section>
   );
 }
