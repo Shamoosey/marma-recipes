@@ -58,14 +58,15 @@ export function RecipeItem({
   return (
     <section
       ref={printRef}
-      className="recipe-item border p-4 rounded bg-stone-100 print:border-none print:bg-white mb-2">
+      className="recipe-item border p-4 rounded bg-stone-100 print:border-none print:bg-white mb-2"
+    >
       <div className="flex flex-col gap-2">
-        <div className="flex justify-items-center mt-2 text-center justify-between">
+        <div className="flex justify-items-center mt-2 md:text-center justify-between">
           <div className="flex items-center gap-3">
             <div className="text-2xl">{getRecipeTitle()}</div>
             {recipe.comments && recipe.comments.length > 0 && (
-              <div className="flex items-center gap-1 text-sm text-gray-700 font-semibold">
-                <MessageCircle size={16} />
+              <div className="flex items-center gap-1 text-xs text-gray-700 font-semibold">
+                <MessageCircle size={12} />
                 <span>{recipe.comments.length}</span>
               </div>
             )}
