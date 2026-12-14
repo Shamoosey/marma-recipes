@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import { SignedIn, SignedOut, SignInButton, useUser, UserButton } from "@clerk/clerk-react";
 import { Button } from "@/components/ui/Button";
-import { Menu, X } from "lucide-react";
+import { CircleUserRound, Menu, X } from "lucide-react";
 import { useState } from "react";
 
 export function Navbar() {
@@ -21,40 +21,45 @@ export function Navbar() {
             </Link>
           </div>
 
-          <button
-            type="button"
-            onClick={toggleMenu}
-            className="md:hidden p-2"
-            aria-label="Toggle menu"
-            aria-expanded={isOpen}
-          >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          <div className="flex items-center gap-2 ml-auto">
+            {/* Desktop menu */}
+            <div className="hidden md:flex flex-row gap-4 justify-around items-center">
+              <Link to="/recipes">
+                <Button variant="text">All Recipes</Button>
+              </Link>
+              {isSignedIn && (
+                <>
+                  <Link to="/recipes/saved-recipes">
+                    <Button variant="text">Saved Recipes</Button>
+                  </Link>
+                  <Link to={`/recipes/user-recipes/${user?.id}`}>
+                    <Button variant="text">My Recipes</Button>
+                  </Link>
+                  <Link to="/recipes/create">
+                    <Button variant="text">Create Recipe</Button>
+                  </Link>
+                </>
+              )}
+            </div>
 
-          {/* Desktop menu */}
-          <div className="hidden md:flex flex-row gap-4 justify-around items-center">
-            <Link to="/recipes">
-              <Button variant="text">All Recipes</Button>
-            </Link>
-            {isSignedIn && (
-              <>
-                <Link to="/recipes/saved-recipes">
-                  <Button variant="text">Saved Recipes</Button>
-                </Link>
-                <Link to={`/recipes/user-recipes/${user?.id}`}>
-                  <Button variant="text">My Recipes</Button>
-                </Link>
-                <Link to="/recipes/create">
-                  <Button variant="text">Create Recipe</Button>
-                </Link>
-              </>
-            )}
+            <Button
+              type="button"
+              onClick={toggleMenu}
+              className="md:hidden "
+              aria-label="Toggle menu"
+              aria-expanded={isOpen}
+            >
+              {isOpen ? <X size={24} /> : <Menu size={24} />}
+            </Button>
+
             <SignedIn>
               <UserButton />
             </SignedIn>
             <SignedOut>
               <SignInButton>
-                <Button variant="text">Sign In</Button>
+                <Button variant="text" aria-label="Sign in" title="Sign in">
+                  <CircleUserRound size={24} />
+                </Button>
               </SignInButton>
             </SignedOut>
           </div>
