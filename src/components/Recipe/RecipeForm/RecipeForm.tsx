@@ -88,7 +88,8 @@ export function RecipeForm({ formMode, recipeId }: RecipeFormProps) {
               <Select
                 name="recipeTypeId"
                 value={recipeData.recipeTypeId}
-                onChange={(e) => handleFormChange("recipeTypeId", e.target.value)}>
+                onChange={(e) => handleFormChange("recipeTypeId", e.target.value)}
+              >
                 <option disabled selected></option>
                 {recipeTypes.map((x) => (
                   <option key={x.id} value={x.id}>
@@ -128,7 +129,8 @@ export function RecipeForm({ formMode, recipeId }: RecipeFormProps) {
                   <button
                     type="button"
                     onClick={() => handleImageChange(null)}
-                    className="absolute top-2 right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center">
+                    className="absolute top-2 right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center"
+                  >
                     ✕
                   </button>
                 </div>
@@ -136,13 +138,12 @@ export function RecipeForm({ formMode, recipeId }: RecipeFormProps) {
             </div>
             <div className="flex flex-col sm:flex-row gap-4">
               <div className="flex flex-col flex-grow">
-                <span>Total Servings</span>
+                <span>Servings</span>
                 <Input
                   name="servings"
-                  type="number"
-                  placeholder="Total servings"
+                  placeholder="Servings"
                   value={recipeData.servings ?? ""}
-                  onChange={(e) => handleFormChange("servings", Number.parseInt(e.target.value))}
+                  onChange={(e) => handleFormChange("servings", e.target.value)}
                 />
                 {errors.has("servings") && (
                   <span className="text-red-500 font-semibold text-sm">{errors.get("servings")}</span>
@@ -204,7 +205,8 @@ export function RecipeForm({ formMode, recipeId }: RecipeFormProps) {
             type="button"
             onClick={() => onSubmit()}
             variant="green"
-            className="w-full sm:w-50">
+            className="w-full sm:w-50"
+          >
             {formMode == "create" ? "Create" : "Update"}
           </Button>
           <Button
@@ -212,7 +214,8 @@ export function RecipeForm({ formMode, recipeId }: RecipeFormProps) {
             type="button"
             onClick={() => onReset()}
             variant="red"
-            className="w-full sm:w-40">
+            className="w-full sm:w-40"
+          >
             Reset
           </Button>
           {formLoading ? <LoadingSpinner /> : <></>}

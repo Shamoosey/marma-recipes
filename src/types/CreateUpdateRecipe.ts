@@ -9,7 +9,7 @@ export interface CreateUpdateRecipe {
 
   referenceUrl?: string;
 
-  servings?: number;
+  servings?: string;
   prepTime?: number; // mins
   cookTime?: number; // mins
   ovenTemp?: number;
