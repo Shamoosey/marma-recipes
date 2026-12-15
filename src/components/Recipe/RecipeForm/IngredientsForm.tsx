@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEditableList } from "@/hooks/useEditableList";
 import { RemovableFormList } from "./RemovableFormList";
 import { Button, Textarea } from "@/components/ui";
 
@@ -8,33 +8,13 @@ interface IngredientsFormProps {
   error?: string;
 }
 
-export function IngredientsForm({
-  ingredients,
-  setIngredients,
-  error,
-}: IngredientsFormProps) {
-  const [newIngredient, setNewIngredient] = useState<string>("");
-
-  const onAddIngredient = () => {
-    const trimmed = newIngredient.trim();
-    if (trimmed != "") {
-      const newItems = trimmed
-        .split("\n")
-        .map((item) => item.trim())
-        .map((item) => item.replace(/^[*•▢◻▪▫■□●○◦⦿⦾]+\s*/, ""))
-        .filter((item) => item !== "");
-
-      setIngredients([...ingredients, ...newItems]);
-      setNewIngredient("");
-    }
-  };
-
-  const onEditIngredient = (index: number) => {
-    const data = [...ingredients];
-    const [edited] = data.splice(index, 1);
-    setNewIngredient(edited);
-    setIngredients(data);
-  };
+export function IngredientsForm({ ingredients, setIngredients, error }: IngredientsFormProps) {
+  const {
+    text: newIngredient,
+    setText: setNewIngredient,
+    add: onAddIngredient,
+    edit: onEditIngredient,
+  } = useEditableList(ingredients, setIngredients);
 
   const onCopyIngredient = (index: number) => {
     const data = [...ingredients];
@@ -75,15 +55,10 @@ export function IngredientsForm({
           type="button"
           variant="gray"
           disabled={buttonDisabled}
-          onClick={() => onAddIngredient()}
-        >
+          onClick={() => onAddIngredient()}>
           Add Ingredients
         </Button>
-        {error && (
-          <span className="text-red-500 font-semibold text-sm mt-1">
-            {error}
-          </span>
-        )}
+        {error && <span className="text-red-500 font-semibold text-sm mt-1">{error}</span>}
       </div>
       <RemovableFormList
         data={ingredients}

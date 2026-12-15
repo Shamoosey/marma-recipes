@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEditableList } from "@/hooks/useEditableList";
 import { RemovableFormList } from "./RemovableFormList";
 import { Button, Textarea } from "@/components/ui";
 
@@ -8,33 +8,8 @@ interface RecipeStepsFormProps {
   error?: string;
 }
 
-export function RecipeStepsForm({
-  setSteps,
-  steps,
-  error,
-}: RecipeStepsFormProps) {
-  const [newStep, setNewStep] = useState<string>("");
-
-  const onAddStep = () => {
-    const trimmed = newStep.trim();
-    if (trimmed != "") {
-      const newItems = trimmed
-        .split("\n")
-        .map((item) => item?.trim())
-        .map((item) => item.replace(/^[*•▢◻▪▫■□●○◦⦿⦾]+\s*/, ""))
-        .filter((item) => item !== "");
-
-      setSteps([...steps, ...newItems]);
-      setNewStep("");
-    }
-  };
-
-  const onEditStep = (index: number) => {
-    const data = [...steps];
-    const [edited] = data.splice(index, 1);
-    setNewStep(edited);
-    setSteps(data);
-  };
+export function RecipeStepsForm({ setSteps, steps, error }: RecipeStepsFormProps) {
+  const { text: newStep, setText: setNewStep, add: onAddStep, edit: onEditStep } = useEditableList(steps, setSteps);
 
   const onRemoveStep = (index: number) => {
     const data = [...steps];
@@ -75,15 +50,10 @@ export function RecipeStepsForm({
           type="button"
           variant="gray"
           disabled={buttonDisabled}
-          onClick={() => onAddStep()}
-        >
+          onClick={() => onAddStep()}>
           Add Steps
         </Button>
-        {error && (
-          <span className="text-red-500 font-semibold text-sm mt-1">
-            {error}
-          </span>
-        )}
+        {error && <span className="text-red-500 font-semibold text-sm mt-1">{error}</span>}
       </div>
       <RemovableFormList
         data={steps}
